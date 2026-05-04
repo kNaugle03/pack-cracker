@@ -107,9 +107,42 @@ export class ScryfallClient {
   async getCardsFromSet(setCode: string): Promise<ScryfallList<ScryfallCard>> {
     return this.searchCards({
       q: `set:${setCode}`,
-      unique: "prints",
+      unique: "art",
       order: "set",
     });
+  }
+
+  async getAllCardsFromSet(setCode: string): Promise<ScryfallCard[]> {
+    const normalizedSetCode = setCode.trim().toLowerCase();
+
+    const firstPage = await this.searchCards({
+      q: `set:${normalizedSetCode}`,
+      unique: "prints",
+      order: "set",
+      include_extras: true,
+    });
+
+    const cards: ScryfallCard[] = [...firstPage.data];
+    let nextPageUrl = firstPage.next_page;
+
+    while (nextPageUrl) {
+      const response = await fetch(nextPageUrl, {
+        headers: this.headers,
+      });
+
+      if (!response.ok) {
+        throw new Error(
+          `Scryfall pagination failed: ${response.status} ${response.statusText}`
+        );
+      }
+
+      const nextPage = (await response.json()) as ScryfallList<ScryfallCard>;
+
+      cards.push(...nextPage.data);
+      nextPageUrl = nextPage.next_page;
+    }
+
+    return cards;
   }
 
   // -------------------------
