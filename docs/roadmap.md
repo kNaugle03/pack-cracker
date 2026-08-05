@@ -32,21 +32,21 @@ Make cards individually revealable, compare local card state with lifted reveale
 
 ## Milestone 4 — Controlled pack settings
 
-**Status: Planned**
+**Status: Complete**
 
-Add controlled set and product inputs, practicing parent-to-child values, child-to-parent callbacks, and derived values.
+Add controlled set and product inputs, practicing parent-to-child values, child-to-parent callbacks, and derived values. `App` owns both selections, clears the product when the set changes, and derives the configuration message without extra state.
 
 ## Milestone 5 — Typed pack engine
 
-**Status: Planned**
+**Status: Complete**
 
-Create a small framework-independent pack engine under `src/lib/pack` using pure functions, a supplied random source, and focused Vitest coverage.
+Create a small framework-independent pack engine under `src/lib/pack` using pure functions, a supplied random source, and focused Vitest coverage. The initial `generatePack` operation selects unique values without mutating its input; real booster rules remain the next milestone.
 
-## Milestone 6 — Booster slots
+## Milestone 6 — Set-specific booster collation
 
-**Status: Planned**
+**Status: Complete**
 
-Model one real booster recipe with discriminated unions, weighted slots, pack-size invariants, duplicate rules, and explicit failure behavior.
+Research official Play Booster distributions and model one simplified real recipe. Foundations now has a set-code JSON rule with discriminated pool and weighted slots, a declared duplicate policy, pack-size validation, and explicit configuration errors. Other sets receive their own rule file when they become supported because Play Booster collation varies by set.
 
 ## Milestone 7 — Asynchronous set data
 
