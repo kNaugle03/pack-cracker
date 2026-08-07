@@ -1,11 +1,13 @@
-// Renders a collection of cards, or the pack's empty state, from a typed cards prop.
+// Usage: Renders a generated pack in recipe-defined rows and coordinates reveal actions.
 import { PackCard } from "./PackCard";
-import type { Card } from "./types";
+import type { GeneratedPackCard } from "../../lib/pack/generatePackFromRecipe";
 
 type PackGridProps = {
-  cards: Card[];
+  cards: GeneratedPackCard[];
+  rowLengths: readonly number[];
   revealedCardIds: ReadonlySet<string>;
-  onToggleCardReveal: (cardId: string) => void;
+  emptyMessage: string;
+  onRevealCard: (cardId: string) => void;
   onRevealAllCards: () => void;
 };
 
@@ -17,18 +19,27 @@ type PackGridProps = {
  */
 export function PackGrid({
   cards,
+  rowLengths,
   revealedCardIds,
-  onToggleCardReveal,
+  emptyMessage,
+  onRevealCard,
   onRevealAllCards,
 }: PackGridProps) {
   const areAllCardsRevealed =
-    cards.length > 0 && cards.every((card) => revealedCardIds.has(card.id));
+    cards.length > 0 &&
+    cards.every((card) => revealedCardIds.has(card.instanceId));
+  let nextCardIndex = 0;
+  const cardRows = rowLengths.map((length) => {
+    const row = cards.slice(nextCardIndex, nextCardIndex + length);
+    nextCardIndex += length;
+    return row;
+  });
 
   return (
     <section className="pack-grid" aria-labelledby="pack-heading">
       <h2 id="pack-heading">Your pack</h2>
       {cards.length === 0 ? (
-        <p>No cards in this pack.</p>
+        <p>{emptyMessage}</p>
       ) : (
         <>
           <div className="pack-grid__actions">
@@ -41,13 +52,20 @@ export function PackGrid({
             </button>
           </div>
           <div className="pack-grid__cards">
-            {cards.map((card) => (
-              <PackCard
-                key={card.id}
-                card={card}
-                isRevealed={revealedCardIds.has(card.id)}
-                onToggleReveal={() => onToggleCardReveal(card.id)}
-              />
+            {cardRows.map((row, rowIndex) => (
+              <div
+                className={`pack-grid__row pack-grid__row--${rowIndex + 1}`}
+                key={`row-${rowIndex + 1}`}
+              >
+                {row.map((card) => (
+                  <PackCard
+                    key={card.instanceId}
+                    card={card}
+                    isRevealed={revealedCardIds.has(card.instanceId)}
+                    onReveal={() => onRevealCard(card.instanceId)}
+                  />
+                ))}
+              </div>
             ))}
           </div>
         </>

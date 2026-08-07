@@ -27,6 +27,8 @@ describe("collation rules", () => {
     expect(recipe?.productType).toBe("play-booster");
     expect(recipe?.playableCardCount).toBe(14);
     expect(recipe?.slots.reduce((sum, slot) => sum + slot.count, 0)).toBe(14);
+    expect(recipe?.slots.find((slot) => slot.id === "common")?.colorBalance)
+      .toMatchObject({ minimumDistinctColors: 4 });
     expect(() => validateBoosterRecipe(recipe!)).not.toThrow();
   });
 
@@ -44,6 +46,7 @@ describe("collation rules", () => {
           count: 6,
           selection: {
             kind: "pool",
+            cardSelection: "uniform-simulation",
             criteria: { setCodes: ["test"], rarities: ["common"] },
           },
         },
@@ -69,6 +72,7 @@ describe("collation rules", () => {
           count: 1,
           selection: {
             kind: "weighted",
+            cardSelection: "uniform-simulation",
             options: [
               {
                 id: "common",

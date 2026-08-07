@@ -2,7 +2,7 @@
 
 # Roadmap
 
-The roadmap follows the milestones in the React rebuild plan. Complete each milestone with the relevant lint and production-build checks before expanding the architecture for the next one.
+The roadmap follows the milestones in the React rebuild plan. Complete each milestone with the relevant lint and production-build checks before expanding the architecture for the next one. Completed milestones remain as learning history even when a later product decision supersedes their UI behavior.
 
 ## Foundation — Safe React baseline
 
@@ -22,13 +22,13 @@ Render path: `index.html → #root → main.tsx → createRoot → App → rende
 
 **Status: Complete**
 
-Compose `Header`, `PackControls`, `PackGrid`, and `PackCard`; define the minimal `Card` type; and render typed fixture cards and an empty state through one-way data flow.
+Compose `Header`, `PackControls`, `PackGrid`, and `PackCard`; define the minimal `Card` type; and render typed fixture cards and an empty state through one-way data flow. This original grid was a completed learning checkpoint and is superseded by the Milestone 9 sequential workspace.
 
 ## Milestone 3 — Local interaction
 
 **Status: Complete**
 
-Make cards individually revealable, compare local card state with lifted revealed-card IDs, and add Reveal All to make the state-ownership trade-off visible. The final implementation stores revealed card IDs in `App` so individual and pack-level actions share one source of truth.
+Make cards individually revealable, compare local card state with lifted revealed-card IDs, and add Reveal All to make the state-ownership trade-off visible. This exercise remains complete, but arbitrary revealed-card IDs and Reveal All are not part of the revised product experience.
 
 ## Milestone 4 — Controlled pack settings
 
@@ -44,36 +44,50 @@ Create a small framework-independent pack engine under `src/lib/pack` using pure
 
 ## Milestone 6 — Set-specific booster collation
 
-**Status: Complete**
+**Status: Complete (refined)**
 
-Research official Play Booster distributions and model one simplified real recipe. Foundations now has a set-code JSON rule with discriminated pool and weighted slots, a declared duplicate policy, pack-size validation, and explicit configuration errors. Other sets receive their own rule file when they become supported because Play Booster collation varies by set.
+Research official booster-product rules and model one real set recipe without treating product families as interchangeable. Foundations has a set-code Play Booster JSON rule with pool and weighted slots, a declared duplicate policy, pack-size validation, and explicit configuration errors. Its six dedicated common slots enforce the published four-of-five color guarantee, and its ten common dual lands are land-slot only. The recipe types now distinguish Draft, Set, Play, and Collector Boosters; further products still require their own set-specific rules.
 
 ## Milestone 7 — Asynchronous set data
 
-**Status: Planned**
+**Status: Complete**
 
-Add a small data layer with loading, success, empty, and error states. Normalize external Scryfall data before it reaches UI components.
+Load a normalized local Foundations snapshot with idle, loading, success, empty, and error states. The snapshot includes eligible FDN printings and the Foundations Special Guest dependency without exposing raw Scryfall response shapes to UI components.
 
 ## Milestone 8 — Custom data-loading hook
 
+**Status: Complete**
+
+Keep the concrete loading lifecycle in `useSetCards`, including aborting superseded requests. Recipe-driven pack generation remains framework-independent and uses supplied randomness for deterministic tests.
+
+## Milestone 9 — Sequential pack-opening session
+
+**Status: In progress (reopened)**
+
+The original reducer-driven 14-card generation and 4/5/5 grid were completed under superseded requirements. Rework the session around one active card, a derived Opened Cards collection, and recipe-defined reveal order.
+
+The completed milestone must provide a full-screen `Opened Cards / Active Pack / Controls` workspace, sequential card and button interactions, dynamic `Reveal Card`, `Next Card`, and `Finish Pack` actions, locked configuration during an active opening, responsive right-side controls, keyboard focus behavior, and an explicit completed-pack state. No Reveal All action remains.
+
+## Milestone 10 — Session pack history
+
+**Status: Planned after Milestone 9**
+
+The reducer and `sessionStorage` persistence foundation are present, but they must be adapted to the sequential session. Add a pack to history only after its final card is opened, then expose completed packs through a spoiler-safe shelf or drawer and a read-only preview. Historical previews must not replace the active pack.
+
+## Milestone 11 — Motion and visual feedback
+
 **Status: Planned**
 
-Extract set-loading behavior only after the concrete component logic is large enough to justify reuse.
+Add the active-card flip, stack movement, appropriate hover feedback, the dedicated rare-or-mythic sunburst, and reduced-motion alternatives without causing layout shifts. Opened thumbnails remain static.
 
-## Milestone 9 — Pack-session state
-
-**Status: Planned**
-
-Evaluate `useReducer` for pack generation, reveal, reset, and error transitions. Keep it only if those transitions become clearer.
-
-## Milestone 10 — Backend boundary
+## Milestone 12 — Backend boundary and verification
 
 **Status: Planned**
 
-Recreate only the Scryfall communication, normalization, and caching capabilities the React application actually needs.
+Recreate only the Scryfall communication, normalization, and caching capabilities the React application needs. Test important interactions, document state ownership and intentional collation shortcuts, and prepare the data boundary for later Drupal-backed user configuration.
 
-## Milestone 11 — Verify and showcase
+## Future product backlog
 
-**Status: Planned**
+Confirmed directions: Drupal-backed history and preferences, additional set-specific recipes, additional booster products, and a multi-TCG boundary only when a second game is actively implemented.
 
-Test collation invariants and important interactions, then document state ownership, data normalization, intentional shortcuts, and lessons learned.
+Potential ideas: enlarged inspection of opened thumbnails, seeded packs, shareable openings, odds and slot explanations, reveal-order preferences, animation settings, and history filtering once persistence makes those useful.

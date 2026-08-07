@@ -13,24 +13,62 @@
       "playableCardCount": 14,
       "duplicatePolicy": "allow-across-slots",
       "displayRows": [
-        ["rare-or-mythic", "nonfoil-wildcard", "foil-wildcard", "uncommon"],
-        ["uncommon", "uncommon", "common", "common", "common"],
-        ["common", "common", "common", "common-or-special-guest", "land"]
+        [
+          "rare-or-mythic",
+          "nonfoil-wildcard",
+          "foil-wildcard",
+          "uncommon"
+        ],
+        [
+          "uncommon",
+          "uncommon",
+          "common",
+          "common",
+          "common"
+        ],
+        [
+          "common",
+          "common",
+          "common",
+          "common-or-special-guest",
+          "land"
+        ]
       ],
       "slots": [
         {
           "id": "common",
           "label": "Common",
           "count": 6,
+          "colorBalance": {
+            "colors": [
+              "white",
+              "blue",
+              "black",
+              "red",
+              "green"
+            ],
+            "minimumDistinctColors": 4
+          },
           "selection": {
             "kind": "pool",
             "criteria": {
-              "setCodes": ["fdn"],
-              "rarities": ["common"],
-              "finishes": ["nonfoil"],
-              "treatments": ["default"],
-              "categories": ["main-set"]
-            }
+              "setCodes": [
+                "fdn"
+              ],
+              "rarities": [
+                "common"
+              ],
+              "finishes": [
+                "nonfoil"
+              ],
+              "treatments": [
+                "default"
+              ],
+              "categories": [
+                "play-common"
+              ]
+            },
+            "cardSelection": "uniform-simulation"
           }
         },
         {
@@ -45,11 +83,21 @@
                 "label": "Main-set common",
                 "weight": 98.5,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["common"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["default"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "common"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "default"
+                  ],
+                  "categories": [
+                    "play-common"
+                  ]
                 }
               },
               {
@@ -57,12 +105,19 @@
                 "label": "Special Guest",
                 "weight": 1.5,
                 "criteria": {
-                  "setCodes": ["spg"],
-                  "finishes": ["nonfoil"],
-                  "categories": ["special-guest"]
+                  "setCodes": [
+                    "spg"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "categories": [
+                    "special-guest"
+                  ]
                 }
               }
-            ]
+            ],
+            "cardSelection": "uniform-simulation"
           }
         },
         {
@@ -72,12 +127,23 @@
           "selection": {
             "kind": "pool",
             "criteria": {
-              "setCodes": ["fdn"],
-              "rarities": ["uncommon"],
-              "finishes": ["nonfoil"],
-              "treatments": ["default"],
-              "categories": ["main-set"]
-            }
+              "setCodes": [
+                "fdn"
+              ],
+              "rarities": [
+                "uncommon"
+              ],
+              "finishes": [
+                "nonfoil"
+              ],
+              "treatments": [
+                "default"
+              ],
+              "categories": [
+                "main-set"
+              ]
+            },
+            "cardSelection": "uniform-simulation"
           }
         },
         {
@@ -92,11 +158,21 @@
                 "label": "Main-set rare",
                 "weight": 78,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["rare"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["default"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "rare"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "default"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -104,11 +180,21 @@
                 "label": "Main-set mythic rare",
                 "weight": 12.8,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["mythic"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["default"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "mythic"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "default"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -116,11 +202,21 @@
                 "label": "Borderless rare",
                 "weight": 7.7,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["rare"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["borderless"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "rare"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "borderless"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -128,14 +224,25 @@
                 "label": "Borderless mythic rare",
                 "weight": 1.5,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["mythic"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["borderless"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "mythic"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "borderless"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               }
-            ]
+            ],
+            "cardSelection": "uniform-simulation"
           }
         },
         {
@@ -150,11 +257,21 @@
                 "label": "Main-set common",
                 "weight": 16.7,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["common"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["default"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "common"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "default"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -162,11 +279,21 @@
                 "label": "Main-set uncommon",
                 "weight": 58.3,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["uncommon"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["default"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "uncommon"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "default"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -174,11 +301,21 @@
                 "label": "Main-set rare",
                 "weight": 16.3,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["rare"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["default"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "rare"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "default"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -186,11 +323,21 @@
                 "label": "Main-set mythic rare",
                 "weight": 2.6,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["mythic"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["default"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "mythic"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "default"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -198,11 +345,21 @@
                 "label": "Borderless common",
                 "weight": 1.8,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["common"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["borderless"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "common"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "borderless"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -210,11 +367,21 @@
                 "label": "Borderless uncommon",
                 "weight": 2.4,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["uncommon"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["borderless"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "uncommon"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "borderless"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -222,11 +389,21 @@
                 "label": "Borderless rare",
                 "weight": 1.6,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["rare"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["borderless"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "rare"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "borderless"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               },
               {
@@ -234,14 +411,25 @@
                 "label": "Borderless mythic rare",
                 "weight": 0.3,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "rarities": ["mythic"],
-                  "finishes": ["nonfoil"],
-                  "treatments": ["borderless"],
-                  "categories": ["main-set"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "rarities": [
+                    "mythic"
+                  ],
+                  "finishes": [
+                    "nonfoil"
+                  ],
+                  "treatments": [
+                    "borderless"
+                  ],
+                  "categories": [
+                    "main-set"
+                  ]
                 }
               }
-            ]
+            ],
+            "cardSelection": "uniform-simulation"
           }
         },
         {
@@ -251,12 +439,27 @@
           "selection": {
             "kind": "pool",
             "criteria": {
-              "setCodes": ["fdn"],
-              "rarities": ["common", "uncommon", "rare", "mythic"],
-              "finishes": ["traditional-foil"],
-              "treatments": ["default", "borderless"],
-              "categories": ["main-set"]
-            }
+              "setCodes": [
+                "fdn"
+              ],
+              "rarities": [
+                "common",
+                "uncommon",
+                "rare",
+                "mythic"
+              ],
+              "finishes": [
+                "traditional-foil"
+              ],
+              "treatments": [
+                "default",
+                "borderless"
+              ],
+              "categories": [
+                "main-set"
+              ]
+            },
+            "cardSelection": "uniform-simulation"
           }
         },
         {
@@ -271,8 +474,12 @@
                 "label": "Character land",
                 "weight": 25,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "categories": ["character-land"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "categories": [
+                    "character-land"
+                  ]
                 }
               },
               {
@@ -280,8 +487,12 @@
                 "label": "Common dual land",
                 "weight": 50,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "categories": ["common-dual-land"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "categories": [
+                    "common-dual-land"
+                  ]
                 }
               },
               {
@@ -289,21 +500,35 @@
                 "label": "Regular-frame basic land",
                 "weight": 25,
                 "criteria": {
-                  "setCodes": ["fdn"],
-                  "categories": ["regular-basic-land"]
+                  "setCodes": [
+                    "fdn"
+                  ],
+                  "categories": [
+                    "regular-basic-land"
+                  ]
                 }
               }
-            ]
+            ],
+            "cardSelection": "uniform-simulation"
           },
           "finishDistribution": [
-            { "finish": "nonfoil", "weight": 80 },
-            { "finish": "traditional-foil", "weight": 20 }
+            {
+              "finish": "nonfoil",
+              "weight": 80
+            },
+            {
+              "finish": "traditional-foil",
+              "weight": 20
+            }
           ]
         }
       ],
       "nonPlayableInsert": {
         "count": 1,
-        "kinds": ["token", "art-card"],
+        "kinds": [
+          "token",
+          "art-card"
+        ],
         "distribution": "not-published"
       }
     }

@@ -26,7 +26,11 @@ export function useSetCards(setCode: string): SetCardsState {
 
     loadSetCards(setCode, controller.signal)
       .then((cards) => {
-        setState(cards.length > 0 ? { status: "success", cards } : { status: "empty" });
+        if (!controller.signal.aborted) {
+          setState(
+            cards.length > 0 ? { status: "success", cards } : { status: "empty" },
+          );
+        }
       })
       .catch((error: unknown) => {
         if (controller.signal.aborted) {

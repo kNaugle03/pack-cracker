@@ -10,6 +10,9 @@ describe("parseSetCardSnapshot", () => {
 
     expect(snapshot.cards).toHaveLength(371);
     expect(
+      snapshot.cards.filter((card) => card.categories.includes("play-common")),
+    ).toHaveLength(80);
+    expect(
       snapshot.cards.filter((card) => card.setCode === "spg"),
     ).toHaveLength(10);
     expect(

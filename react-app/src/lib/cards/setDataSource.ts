@@ -1,5 +1,9 @@
 // Usage: Loads and validates normalized set snapshots without exposing Scryfall response shapes to React.
-import type { CardFinish, CardRarity } from "../pack/collation/types";
+import type {
+  CardFinish,
+  CardRarity,
+  CollationColor,
+} from "../pack/collation/types";
 import type { NormalizedCard, SetCardSnapshot } from "./types";
 
 const snapshotPathsBySetCode = {
@@ -41,7 +45,7 @@ export function parseSetCardSnapshot(
   }
 
   if (
-    value.version !== 1 ||
+    value.version !== 2 ||
     value.setCode !== expectedSetCode ||
     value.productId !== "play-booster" ||
     !isStringArray(value.sources) ||
@@ -57,7 +61,7 @@ export function parseSetCardSnapshot(
   }
 
   return {
-    version: 1,
+    version: 2,
     setCode: expectedSetCode,
     productId: "play-booster",
     sources: value.sources,
@@ -84,7 +88,8 @@ function isNormalizedCard(value: unknown): value is NormalizedCard {
     isStringArray(value.treatments) &&
     value.treatments.length > 0 &&
     isStringArray(value.categories) &&
-    value.categories.length > 0
+    value.categories.length > 0 &&
+    isCollationColor(value.collationColor)
   );
 }
 
@@ -106,4 +111,16 @@ function isCardRarity(value: unknown): value is CardRarity {
 
 function isCardFinish(value: unknown): value is CardFinish {
   return value === "nonfoil" || value === "traditional-foil";
+}
+
+function isCollationColor(value: unknown): value is CollationColor {
+  return [
+    "white",
+    "blue",
+    "black",
+    "red",
+    "green",
+    "colorless",
+    "multicolor",
+  ].includes(String(value));
 }

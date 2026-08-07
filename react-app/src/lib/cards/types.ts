@@ -2,6 +2,7 @@
 import type {
   CardFinish,
   CardRarity,
+  CollationColor,
 } from "../pack/collation/types";
 
 /** Contains only the printing metadata required to collate and display a card. */
@@ -15,11 +16,12 @@ export type NormalizedCard = {
   finishes: CardFinish[];
   treatments: string[];
   categories: string[];
+  collationColor: CollationColor;
 };
 
 /** Describes the local, versioned data snapshot loaded for one supported set. */
 export type SetCardSnapshot = {
-  version: 1;
+  version: 2;
   setCode: string;
   productId: "play-booster";
   sources: string[];

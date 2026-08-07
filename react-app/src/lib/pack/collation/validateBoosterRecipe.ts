@@ -1,6 +1,7 @@
 // Usage: Rejects malformed booster recipes before they can be used by the pack engine.
 import type {
   BoosterRecipe,
+  BoosterSlot,
   FinishDistributionOption,
   WeightedSelectionOption,
 } from "./types";
@@ -46,6 +47,12 @@ export function validateBoosterRecipe(recipe: BoosterRecipe): void {
     slotIds.add(slot.id);
     slotCardCount += slot.count;
 
+    if (slot.selection.cardSelection !== "uniform-simulation") {
+      throw new CollationValidationError(
+        `Slot "${slot.id}" must declare its card-selection policy.`,
+      );
+    }
+
     if (slot.selection.kind === "weighted") {
       validatePercentageDistribution(
         slot.selection.options,
@@ -59,6 +66,8 @@ export function validateBoosterRecipe(recipe: BoosterRecipe): void {
         `Slot "${slot.id}" finish distribution`,
       );
     }
+
+    validateColorBalance(slot);
   }
 
   if (slotCardCount !== recipe.playableCardCount) {
@@ -68,6 +77,29 @@ export function validateBoosterRecipe(recipe: BoosterRecipe): void {
   }
 
   validateDisplayRows(recipe);
+}
+
+/** Verifies the simple, pool-based color constraints used by Limited products. */
+function validateColorBalance(slot: BoosterSlot): void {
+  if (!slot.colorBalance) {
+    return;
+  }
+
+  const { colors, minimumDistinctColors } = slot.colorBalance;
+
+  if (
+    slot.selection.kind !== "pool" ||
+    slot.finishDistribution ||
+    !Number.isInteger(minimumDistinctColors) ||
+    minimumDistinctColors <= 0 ||
+    minimumDistinctColors > slot.count ||
+    minimumDistinctColors > colors.length ||
+    new Set(colors).size !== colors.length
+  ) {
+    throw new CollationValidationError(
+      `Slot "${slot.id}" has an invalid color balance rule.`,
+    );
+  }
 }
 
 /** Verifies that the visual layout consumes every configured slot exactly once. */

@@ -74,7 +74,8 @@ function resolveImageUrl(card) {
 }
 
 /** Adds the explicit pool categories required by the Foundations recipe. */
-function foundationsCategories(collectorNumber) {
+function foundationsCategories(card) {
+  const collectorNumber = card.collector_number;
   const number = Number(collectorNumber);
   const categories = [];
 
@@ -86,6 +87,14 @@ function foundationsCategories(collectorNumber) {
     categories.push("common-dual-land");
   }
 
+  if (
+    card.rarity === "common" &&
+    number <= 271 &&
+    !commonDualCollectorNumbers.has(collectorNumber)
+  ) {
+    categories.push("play-common");
+  }
+
   if (number >= 272 && number <= 281) {
     categories.push("regular-basic-land");
   }
@@ -95,6 +104,28 @@ function foundationsCategories(collectorNumber) {
   }
 
   return categories;
+}
+
+/** Maps Scryfall's visible card colors to the one bucket needed for collation. */
+function resolveCollationColor(card) {
+  const colors = card.colors ?? card.card_faces?.[0]?.colors ?? [];
+
+  if (colors.length === 0) return "colorless";
+  if (colors.length > 1) return "multicolor";
+
+  const collationColor = {
+    W: "white",
+    U: "blue",
+    B: "black",
+    R: "red",
+    G: "green",
+  }[colors[0]];
+
+  if (!collationColor) {
+    throw new Error(`Card "${card.name}" has an unsupported color value.`);
+  }
+
+  return collationColor;
 }
 
 /** Converts a full card record into the public, normalized application contract. */
@@ -109,6 +140,7 @@ function normalizeCard(card, categories, treatment) {
     finishes: normalizeFinishes(card.finishes),
     treatments: [treatment],
     categories,
+    collationColor: resolveCollationColor(card),
   };
 }
 
@@ -123,7 +155,7 @@ async function buildSnapshot() {
     .map((card) =>
       normalizeCard(
         card,
-        foundationsCategories(card.collector_number),
+        foundationsCategories(card),
         Number(card.collector_number) >= 292 ? "borderless" : "default",
       ),
     )
@@ -142,11 +174,12 @@ async function buildSnapshot() {
   }
 
   const snapshot = {
-    version: 1,
+    version: 2,
     setCode: "fdn",
     productId: "play-booster",
     sources: [
       "https://magic.wizards.com/en/news/feature/collecting-foundations",
+      "https://magic.wizards.com/en/news/announcements/play-booster-discord-q-and-a",
       "https://api.scryfall.com",
     ],
     cards: [...foundationsCards, ...specialGuestCards],

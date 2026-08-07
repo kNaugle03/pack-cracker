@@ -53,6 +53,66 @@ describe("generatePackFromRecipe", () => {
     expect(new Set(uncommons.map((card) => card.printingId))).toHaveLength(3);
   });
 
+  it("keeps the six dedicated common slots in the published four-color balance", () => {
+    const pack = generatePackFromRecipe(
+      foundationsRecipe,
+      foundationsCards,
+      () => 0,
+      "balanced-pack",
+    );
+    const commons = pack.filter((card) => card.slotId === "common");
+    const colors = new Set(
+      commons.flatMap((card) => {
+        const color = foundationsCards.find(
+          (source) => source.printingId === card.printingId,
+        )?.collationColor;
+        return color ? [color] : [];
+      }),
+    );
+
+    expect(
+      [...colors].filter((color) =>
+        ["white", "blue", "black", "red", "green"].includes(color),
+      ),
+    ).toHaveLength(4);
+    expect(commons).toHaveLength(6);
+  });
+
+  it("keeps common dual lands out of the dedicated common slots", () => {
+    const pack = generatePackFromRecipe(
+      foundationsRecipe,
+      foundationsCards,
+      () => 0.99,
+      "common-pool-pack",
+    );
+    const commonDualIds = new Set(
+      foundationsCards
+        .filter((card) => card.categories.includes("common-dual-land"))
+        .map((card) => card.printingId),
+    );
+
+    expect(
+      pack
+        .filter((card) => card.slotId === "common")
+        .some((card) => commonDualIds.has(card.printingId)),
+    ).toBe(false);
+  });
+
+  it("fails clearly when the card pool cannot meet the common color guarantee", () => {
+    const missingThreeColors = foundationsCards.filter(
+      (card) => !["black", "red", "green"].includes(card.collationColor),
+    );
+
+    expect(() =>
+      generatePackFromRecipe(
+        foundationsRecipe,
+        missingThreeColors,
+        () => 0,
+        "unbalanced-pack",
+      ),
+    ).toThrow('Slot "common" cannot satisfy its 4-color balance rule.');
+  });
+
   it("fails clearly when a required slot has no eligible pool", () => {
     const cardsWithoutUncommons = foundationsCards.filter(
       (card) => card.rarity !== "uncommon",

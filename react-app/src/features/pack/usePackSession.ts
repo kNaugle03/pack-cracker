@@ -15,14 +15,14 @@ import {
 } from "./history/historyStorage";
 import type { PackHistoryEntry } from "./types";
 
-type PackSessionState = {
+export type PackSessionState = {
   currentPack: GeneratedPackCard[];
   revealedCardIds: ReadonlySet<string>;
   history: PackHistoryEntry[];
   generationError: string | null;
 };
 
-type PackSessionAction =
+export type PackSessionAction =
   | {
       type: "generation-succeeded";
       pack: GeneratedPackCard[];
@@ -36,17 +36,19 @@ type PackSessionAction =
 const storage = getSessionStorage();
 
 /** Initializes reducer state once from validated, tab-scoped browser history. */
-function createInitialState(): PackSessionState {
+export function createInitialPackSessionState(
+  history: PackHistoryEntry[] = loadPackHistory(storage),
+): PackSessionState {
   return {
     currentPack: [],
     revealedCardIds: new Set(),
-    history: loadPackHistory(storage),
+    history,
     generationError: null,
   };
 }
 
 /** Applies the small set of transitions that define one pack-opening session. */
-function packSessionReducer(
+export function packSessionReducer(
   state: PackSessionState,
   action: PackSessionAction,
 ): PackSessionState {
@@ -92,7 +94,7 @@ export function usePackSession() {
   const [state, dispatch] = useReducer(
     packSessionReducer,
     undefined,
-    createInitialState,
+    createInitialPackSessionState,
   );
   const [historyStorageFailed, setHistoryStorageFailed] = useState(false);
 

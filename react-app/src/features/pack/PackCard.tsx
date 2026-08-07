@@ -1,31 +1,35 @@
-// Displays one card's image, name, and rarity from an explicitly typed card prop.
-import type { Card } from "./types";
+// Usage: Displays one generated card as a one-way, keyboard-accessible reveal control.
+import type { GeneratedPackCard } from "../../lib/pack/generatePackFromRecipe";
 
 type PackCardProps = {
-  card: Card;
+  card: GeneratedPackCard;
   isRevealed: boolean;
-  onToggleReveal: () => void;
+  onReveal: () => void;
 };
 
 /**
  * Renders one card as an accessible reveal button.
  *
- * The component receives its reveal state and reports a toggle request upward;
- * it does not own state because the pack can reveal all cards at once.
+ * The component receives reveal state from the pack session. A revealed card
+ * remains face up, so subsequent clicks intentionally do not change its state.
  */
 export function PackCard({
   card,
   isRevealed,
-  onToggleReveal,
+  onReveal,
 }: PackCardProps) {
   return (
     <article className="pack-card">
       <button
         className="pack-card__button"
         type="button"
-        onClick={onToggleReveal}
-        aria-pressed={isRevealed}
-        aria-label={isRevealed ? `Hide ${card.name}` : "Reveal card"}
+        onClick={() => {
+          if (!isRevealed) {
+            onReveal();
+          }
+        }}
+        aria-label={isRevealed ? `${card.name} is revealed` : "Reveal card"}
+        tabIndex={isRevealed ? -1 : undefined}
       >
         {isRevealed ? (
           <img src={card.imageUrl} alt={card.name} loading="lazy" />
@@ -36,12 +40,14 @@ export function PackCard({
           </span>
         )}
       </button>
-      {isRevealed ? (
-        <>
-          <h3>{card.name}</h3>
-          <p>Rarity: {card.rarity}</p>
-        </>
-      ) : null}
+      <div
+        className="pack-card__details"
+        aria-hidden={!isRevealed}
+        data-revealed={isRevealed}
+      >
+        <h3>{card.name}</h3>
+        <p>{card.rarity}</p>
+      </div>
     </article>
   );
 }

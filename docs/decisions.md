@@ -40,6 +40,8 @@
 
 ## Revealed-card state ownership
 
+**Status:** Superseded by “Sequential active-card state” below. Retained as a record of the Milestone 3 learning exercise.
+
 **Decision:** Store revealed card IDs in `App` and pass each card's derived revealed value and toggle callback through `PackGrid` to `PackCard`.
 
 **Reason:** A local `isRevealed` value inside each `PackCard` is sufficient for individual reveal, but it cannot support Reveal all without adding imperative coordination. Lifted state gives the pack one source of truth and keeps `PackCard` focused on rendering one card and reporting an interaction.
@@ -76,3 +78,42 @@ Official references:
 **Decision:** Model all fourteen playable Foundations slots and every percentage Wizards publishes, but leave the foil wildcard as an unweighted pool and mark the token/art-card distribution as unpublished.
 
 **Reason:** The official Foundations article lists the eligible foil wildcard range and token/art insert but does not publish their internal percentages. Recording unknown values explicitly avoids inventing physical collation behavior. Duplicates are allowed across different slots until Wizards data or observed requirements justify a more restrictive policy.
+
+## Product-family rules and published color constraints
+
+**Decision:** Represent Draft, Set, Play, and Collector Boosters as distinct recipe types, but create a concrete set recipe only when its published rules and eligible card pool are available. Put Limited color requirements on the relevant multi-card slot rather than on every product.
+
+**Reason:** Draft Boosters and Play Boosters have different public color guarantees: Draft common groups target all five colors, while Play Boosters guarantee four of five colors among six dedicated common slots. Set and Collector Boosters are not Limited-balanced products. This keeps the engine honest about product differences while avoiding fabricated recipes. Foundations' Play common category contains the published 80 eligible commons; its ten common dual lands are reserved for the land slot.
+
+Official references:
+
+- [Play Booster Discord Q&A](https://magic.wizards.com/en/news/announcements/play-booster-discord-q-and-a)
+- [What Are Play Boosters?](https://magic.wizards.com/en/news/making-magic/what-are-play-boosters)
+- [Collecting Foundations](https://magic.wizards.com/en/news/feature/collecting-foundations)
+- [Project Booster Fun](https://magic.wizards.com/en/news/making-magic/project-booster-fun-2019-07-20)
+
+## Recipe-defined reveal order
+
+**Decision:** Replace the visual `displayRows` recipe field with a presentation-neutral `revealOrder` that references every generated slot instance exactly once. Foundations reveals six dedicated commons, its common-or-Special-Guest card, three uncommons, the nonfoil wildcard, the dedicated rare/mythic, the foil wildcard, and the land.
+
+**Reason:** Collation rules decide what a pack contains, while the interface decides how to display it. Encoding 4/5/5 row geometry in the recipe coupled correct pack generation to a superseded desktop layout. A stable reveal order serves sequential opening, completed history, and future layouts without putting CSS concerns in the pack engine.
+
+## Sequential active-card state
+
+**Decision:** Reopen Milestone 9 and replace arbitrary revealed-card IDs with `currentCardIndex` and `isCurrentCardRevealed`. Derive the active card, Opened Cards, and completion from the generated pack and index. Remove Reveal All from the current product.
+
+**Reason:** Only one card is active in the revised opening experience. Index-based state makes the two supported interactions explicit: a card click advances to the next hidden card, while the primary action advances and reveals the next card. Deriving Opened Cards avoids maintaining a second card array that could disagree with the original generated order.
+
+This decision supersedes the earlier revealed-card ownership decision and the recipe-defined 4/5/5 presentation. It does not erase those completed learning exercises.
+
+## Full-screen responsive workspace
+
+**Decision:** Use a no-page-scroll workspace ordered `Opened Cards / Active Pack / Controls` on desktop. Keep configuration in a fixed right rail, move it to a focus-managed right drawer on phones, and render opened phone thumbnails in a fixed seven-column, two-row tray. Keep the primary reveal action visible outside the phone drawer.
+
+**Reason:** Sequential opening needs one dominant card rather than fourteen equally prominent cards. Fixed regions prevent layout movement as cards are opened, while the phone drawer preserves enough room for the active card. Internal drawer scrolling remains an accessibility fallback for high zoom and unusually short viewports.
+
+## Completed packs enter history
+
+**Decision:** Add a generated pack to session history only when its final card has moved into Opened Cards. Do not persist an incomplete opening across refreshes in this milestone.
+
+**Reason:** Recording a pack at generation would allow the future history preview to expose cards the user has not opened. Completion-based insertion prevents spoilers, keeps active-pack and historical-preview state separate, and avoids adding in-progress persistence before it is needed.

@@ -1,15 +1,14 @@
-// Renders controlled set and booster-product controls owned by the application.
+// Usage: Renders the selected set, current product, generation action, and loading feedback.
 import type { PackOption } from "./types";
 
 type PackControlsProps = {
   setOptions: PackOption[];
-  productOptions: PackOption[];
   selectedSetCode: string;
-  selectedProductId: string;
-  isProductSelectionAvailable: boolean;
   selectionSummary: string;
   onSetChange: (setCode: string) => void;
-  onProductChange: (productId: string) => void;
+  onGeneratePack: () => void;
+  canGeneratePack: boolean;
+  hasCurrentPack: boolean;
 };
 
 /**
@@ -20,13 +19,12 @@ type PackControlsProps = {
  */
 export function PackControls({
   setOptions,
-  productOptions,
   selectedSetCode,
-  selectedProductId,
-  isProductSelectionAvailable,
   selectionSummary,
   onSetChange,
-  onProductChange,
+  onGeneratePack,
+  canGeneratePack,
+  hasCurrentPack,
 }: PackControlsProps) {
   return (
     <section className="pack-controls" aria-labelledby="pack-options-heading">
@@ -49,26 +47,13 @@ export function PackControls({
         ))}
       </select>
 
-      <label htmlFor="product">Product</label>
-      <select
-        id="product"
-        name="product"
-        value={selectedProductId}
-        onChange={(event) => onProductChange(event.target.value)}
-        disabled={!isProductSelectionAvailable}
-      >
-        <option value="" disabled>
-          Choose a product
-        </option>
-        {productOptions.map((option) => (
-          <option key={option.value} value={option.value}>
-            {option.label}
-          </option>
-        ))}
-      </select>
+      <p className="pack-controls__product">
+        <span>Product</span>
+        <strong>Play Booster</strong>
+      </p>
 
-      <button type="button" disabled>
-        Generate Pack
+      <button type="button" onClick={onGeneratePack} disabled={!canGeneratePack}>
+        {hasCurrentPack ? "Open another pack" : "Generate pack"}
       </button>
       <p role="status">{selectionSummary}</p>
     </section>

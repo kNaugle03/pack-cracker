@@ -5,6 +5,7 @@ import type {
   BoosterSlot,
   CardCriteria,
   CardFinish,
+  CollationColor,
   WeightedSelectionOption,
 } from "./collation/types";
 import { generatePack, type RandomSource } from "./generatePack";
@@ -54,9 +55,13 @@ export function generatePackFromRecipe(
   for (const slot of recipe.slots) {
     const usedPrintingIds = new Set<string>();
     const slotCards: GeneratedPackCard[] = [];
+    const requiredColors = selectRequiredColors(slot, availableCards, random);
 
     for (let drawIndex = 0; drawIndex < slot.count; drawIndex += 1) {
-      const criteria = resolveCriteria(slot, random);
+      const criteria = withRequiredColor(
+        resolveCriteria(slot, random),
+        requiredColors[drawIndex],
+      );
       const finish = resolveRequestedFinish(slot, criteria, random);
       const eligibleCards = availableCards.filter(
         (card) =>
@@ -65,8 +70,11 @@ export function generatePackFromRecipe(
       );
 
       if (eligibleCards.length === 0) {
+        const colorDetail = requiredColors[drawIndex]
+          ? ` for required ${requiredColors[drawIndex]} color`
+          : "";
         throw new PackGenerationError(
-          `Slot "${slot.id}" has no eligible cards for draw ${drawIndex + 1}.`,
+          `Slot "${slot.id}" has no eligible cards${colorDetail} for draw ${drawIndex + 1}.`,
         );
       }
 
@@ -181,8 +189,60 @@ function matchesCriteria(
     (!criteria.treatments ||
       criteria.treatments.some((value) => card.treatments.includes(value))) &&
     (!criteria.categories ||
-      criteria.categories.some((value) => card.categories.includes(value)))
+      criteria.categories.some((value) => card.categories.includes(value))) &&
+    (!criteria.collationColors ||
+      criteria.collationColors.includes(card.collationColor))
   );
+}
+
+/**
+ * Chooses distinct colors for the first draws in a constrained common group.
+ *
+ * The recipe declares the Limited invariant; later draws in the same slot use
+ * the ordinary eligible pool and may repeat a color or be colorless.
+ */
+function selectRequiredColors(
+  slot: BoosterSlot,
+  availableCards: readonly NormalizedCard[],
+  random: RandomSource,
+): CollationColor[] {
+  if (!slot.colorBalance) {
+    return [];
+  }
+
+  const criteria = slot.selection.kind === "pool" ? slot.selection.criteria : undefined;
+  const finish = criteria ? resolveRequestedFinish(slot, criteria, random) : undefined;
+  const eligibleColors = slot.colorBalance.colors.filter((color) =>
+    criteria
+      ? availableCards.some((card) =>
+          matchesCriteria(
+            card,
+            { ...criteria, collationColors: [color] },
+            finish,
+          ),
+        )
+      : false,
+  );
+
+  if (eligibleColors.length < slot.colorBalance.minimumDistinctColors) {
+    throw new PackGenerationError(
+      `Slot "${slot.id}" cannot satisfy its ${slot.colorBalance.minimumDistinctColors}-color balance rule.`,
+    );
+  }
+
+  return generatePack(
+    eligibleColors,
+    slot.colorBalance.minimumDistinctColors,
+    random,
+  );
+}
+
+/** Adds one recipe-selected color to the criteria for a constrained draw. */
+function withRequiredColor(
+  criteria: CardCriteria,
+  color: CollationColor | undefined,
+): CardCriteria {
+  return color ? { ...criteria, collationColors: [color] } : criteria;
 }
 
 function preferredFinish(card: NormalizedCard): CardFinish {
